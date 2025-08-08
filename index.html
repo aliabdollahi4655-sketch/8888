@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حل‌کننده فرمول‌های ریاضی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .math-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .math-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .formula-display {
+            background: linear-gradient(45deg, #f8fafc, #e2e8f0);
+            border: 2px dashed #cbd5e1;
+        }
+        
+        .result-highlight {
+            background: linear-gradient(45deg, #dcfce7, #bbf7d0);
+            border: 2px solid #22c55e;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .step-animation {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold mb-2">🧮 حل‌کننده فرمول‌های ریاضی</h1>
+                <p class="text-xl opacity-90">ابزار کامل برای حل انواع مسائل ریاضی</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Calculator Grid -->
+        <section class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            
+            <!-- Quadratic Equation Solver -->
+            <div class="bg-white rounded-xl shadow-lg p-6 math-card">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">📐</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">معادله درجه دوم</h3>
+                    <p class="text-gray-600">ax² + bx + c = 0</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="number" id="quad-a" placeholder="a" class="px-3 py-2 border rounded-lg text-center">
+                        <input type="number" id="quad-b" placeholder="b" class="px-3 py-2 border rounded-lg text-center">
+                        <input type="number" id="quad-c" placeholder="c" class="px-3 py-2 border rounded-lg text-center">
+                    </div>
+                    <button onclick="solveQuadratic()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-all">
+                        حل معادله
+                    </button>
+                    <div id="quad-result" class="formula-display p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center">
+                        نتیجه اینجا نمایش داده می‌شود
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Calculator -->
+            <div class="bg-white rounded-xl shadow-lg p-6 math-card">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">📏</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">محاسبه مساحت</h3>
+                    <p class="text-gray-600">انواع اشکال هندسی</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <select id="area-shape" class="w-full px-3 py-2 border rounded-lg" onchange="showAreaInputs()">
+                        <option value="">شکل را انتخاب کنید</option>
+                        <option value="rectangle">مستطیل</option>
+                        <option value="circle">دایره</option>
+                        <option value="triangle">مثلث</option>
+                        <option value="square">مربع</option>
+                    </select>
+                    <div id="area-inputs" class="space-y-2"></div>
+                    <button onclick="calculateArea()" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition-all">
+                        محاسبه مساحت
+                    </button>
+                    <div id="area-result" class="formula-display p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center">
+                        مساحت اینجا محاسبه می‌شود
+                    </div>
+                </div>
+            </div>
+
+            <!-- Percentage Calculator -->
+            <div class="bg-white rounded-xl shadow-lg p-6 math-card">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">📊</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">محاسبه درصد</h3>
+                    <p class="text-gray-600">انواع محاسبات درصدی</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <select id="percent-type" class="w-full px-3 py-2 border rounded-lg" onchange="showPercentInputs()">
+                        <option value="">نوع محاسبه را انتخاب کنید</option>
+                        <option value="of">درصدی از عدد</option>
+                        <option value="is">چه درصدی از عدد است</option>
+                        <option value="increase">افزایش درصدی</option>
+                        <option value="decrease">کاهش درصدی</option>
+                    </select>
+                    <div id="percent-inputs" class="space-y-2"></div>
+                    <button onclick="calculatePercent()" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-lg transition-all">
+                        محاسبه درصد
+                    </button>
+                    <div id="percent-result" class="formula-display p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center">
+                        نتیجه درصد اینجا نمایش داده می‌شود
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distance Formula -->
+            <div class="bg-white rounded-xl shadow-lg p-6 math-card">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">📍</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">فاصله دو نقطه</h3>
+                    <p class="text-gray-600">√[(x₂-x₁)² + (y₂-y₁)²]</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" id="x1" placeholder="x₁" class="px-3 py-2 border rounded-lg text-center">
+                        <input type="number" id="y1" placeholder="y₁" class="px-3 py-2 border rounded-lg text-center">
+                        <input type="number" id="x2" placeholder="x₂" class="px-3 py-2 border rounded-lg text-center">
+                        <input type="number" id="y2" placeholder="y₂" class="px-3 py-2 border rounded-lg text-center">
+                    </div>
+                    <button onclick="calculateDistance()" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg transition-all">
+                        محاسبه فاصله
+                    </button>
+                    <div id="distance-result" class="formula-display p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center">
+                        فاصله اینجا محاسبه می‌شود
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slope Calculator -->
+            <div class="bg-white rounded-xl shadow-lg p-6 math-card">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">📈</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">شیب خط</h3>
+                    <p class="text-gray-600">m = (y₂-y₁)/(x₂-x₁)</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" id="slope-x1" placeholder="x₁" class="px-3 py-2 border rounded-lg text-center">
+                        <input type="number" id="slope-y1" placeholder="y₁" class="px-3 py-2 border rounded-lg text-center">
+                        <input type="number" id="slope-x2" placeholder="x₂" class="px-3 py-2 border rounded-lg text-center">
+                        <input type="number" id="slope-y2" placeholder="y₂" class="px-3 py-2 border rounded-lg text-center">
+                    </div>
+                    <button onclick="calculateSlope()" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded-lg transition-all">
+                        محاسبه شیب
+                    </button>
+                    <div id="slope-result" class="formula-display p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center">
+                        شیب اینجا محاسبه می‌شود
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit Converter -->
+            <div class="bg-white rounded-xl shadow-lg p-6 math-card">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">🔄</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">تبدیل واحد</h3>
+                    <p class="text-gray-600">تبدیل انواع واحدها</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <select id="unit-type" class="w-full px-3 py-2 border rounded-lg" onchange="showUnitOptions()">
+                        <option value="">نوع واحد را انتخاب کنید</option>
+                        <option value="length">طول</option>
+                        <option value="weight">وزن</option>
+                        <option value="temperature">دما</option>
+                        <option value="area">مساحت</option>
+                    </select>
+                    <div id="unit-inputs" class="space-y-2"></div>
+                    <button onclick="convertUnit()" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg transition-all">
+                        تبدیل واحد
+                    </button>
+                    <div id="unit-result" class="formula-display p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center">
+                        نتیجه تبدیل اینجا نمایش داده می‌شود
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formula Reference -->
+        <section class="bg-white rounded-xl shadow-lg p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">📚 مرجع فرمول‌های مهم</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-blue-800 mb-2">هندسه</h4>
+                    <ul class="text-sm space-y-1">
+                        <li>مساحت دایره: πr²</li>
+                        <li>محیط دایره: 2πr</li>
+                        <li>مساحت مثلث: ½ × قاعده × ارتفاع</li>
+                        <li>قضیه فیثاغورس: a² + b² = c²</li>
+                    </ul>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-green-800 mb-2">جبر</h4>
+                    <ul class="text-sm space-y-1">
+                        <li>معادله درجه دوم: x = (-b ± √(b²-4ac))/2a</li>
+                        <li>فاصله دو نقطه: √[(x₂-x₁)² + (y₂-y₁)²]</li>
+                        <li>شیب خط: m = (y₂-y₁)/(x₂-x₁)</li>
+                        <li>معادله خط: y = mx + b</li>
+                    </ul>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-purple-800 mb-2">آمار</h4>
+                    <ul class="text-sm space-y-1">
+                        <li>میانگین: (مجموع اعداد) / تعداد</li>
+                        <li>درصد: (قسمت/کل) × 100</li>
+                        <li>سود: (فروش - خرید) / خرید × 100</li>
+                        <li>تخفیف: (تخفیف/قیمت اصلی) × 100</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg mb-4">🎓 ریاضی را آسان‌تر از همیشه یاد بگیرید! 🎓</p>
+            <p class="text-sm opacity-75">ابزار کامل برای حل مسائل ریاضی</p>
+        </div>
+    </footer>
+
+    <script>
+        // Quadratic Equation Solver
+        function solveQuadratic() {
+            const a = parseFloat(document.getElementById('quad-a').value);
+            const b = parseFloat(document.getElementById('quad-b').value);
+            const c = parseFloat(document.getElementById('quad-c').value);
+            
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                document.getElementById('quad-result').innerHTML = '❌ لطفاً همه مقادیر را وارد کنید';
+                return;
+            }
+            
+            if (a === 0) {
+                document.getElementById('quad-result').innerHTML = '❌ ضریب a نمی‌تواند صفر باشد';
+                return;
+            }
+            
+            const discriminant = b * b - 4 * a * c;
+            let result = '';
+            
+            if (discriminant > 0) {
+                const x1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+                const x2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+                result = `✅ دو جواب:<br>x₁ = ${x1.toFixed(3)}<br>x₂ = ${x2.toFixed(3)}`;
+            } else if (discriminant === 0) {
+                const x = -b / (2 * a);
+                result = `✅ یک جواب:<br>x = ${x.toFixed(3)}`;
+            } else {
+                const realPart = (-b / (2 * a)).toFixed(3);
+                const imagPart = (Math.sqrt(-discriminant) / (2 * a)).toFixed(3);
+                result = `✅ دو جواب مختلط:<br>x₁ = ${realPart} + ${imagPart}i<br>x₂ = ${realPart} - ${imagPart}i`;
+            }
+            
+            document.getElementById('quad-result').innerHTML = result;
+            document.getElementById('quad-result').className = 'result-highlight p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center';
+        }
+
+        // Area Calculator
+        function showAreaInputs() {
+            const shape = document.getElementById('area-shape').value;
+            const inputsDiv = document.getElementById('area-inputs');
+            
+            switch(shape) {
+                case 'rectangle':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="rect-length" placeholder="طول" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="number" id="rect-width" placeholder="عرض" class="w-full px-3 py-2 border rounded-lg">
+                    `;
+                    break;
+                case 'circle':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="circle-radius" placeholder="شعاع" class="w-full px-3 py-2 border rounded-lg">
+                    `;
+                    break;
+                case 'triangle':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="tri-base" placeholder="قاعده" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="number" id="tri-height" placeholder="ارتفاع" class="w-full px-3 py-2 border rounded-lg">
+                    `;
+                    break;
+                case 'square':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="square-side" placeholder="ضلع" class="w-full px-3 py-2 border rounded-lg">
+                    `;
+                    break;
+                default:
+                    inputsDiv.innerHTML = '';
+            }
+        }
+
+        function calculateArea() {
+            const shape = document.getElementById('area-shape').value;
+            let result = '';
+            
+            switch(shape) {
+                case 'rectangle':
+                    const length = parseFloat(document.getElementById('rect-length').value);
+                    const width = parseFloat(document.getElementById('rect-width').value);
+                    if (!isNaN(length) && !isNaN(width)) {
+                        const area = length * width;
+                        result = `✅ مساحت مستطیل: ${area} واحد مربع<br>فرمول: طول × عرض = ${length} × ${width}`;
+                    }
+                    break;
+                case 'circle':
+                    const radius = parseFloat(document.getElementById('circle-radius').value);
+                    if (!isNaN(radius)) {
+                        const area = Math.PI * radius * radius;
+                        result = `✅ مساحت دایره: ${area.toFixed(2)} واحد مربع<br>فرمول: πr² = π × ${radius}²`;
+                    }
+                    break;
+                case 'triangle':
+                    const base = parseFloat(document.getElementById('tri-base').value);
+                    const height = parseFloat(document.getElementById('tri-height').value);
+                    if (!isNaN(base) && !isNaN(height)) {
+                        const area = 0.5 * base * height;
+                        result = `✅ مساحت مثلث: ${area} واحد مربع<br>فرمول: ½ × قاعده × ارتفاع = ½ × ${base} × ${height}`;
+                    }
+                    break;
+                case 'square':
+                    const side = parseFloat(document.getElementById('square-side').value);
+                    if (!isNaN(side)) {
+                        const area = side * side;
+                        result = `✅ مساحت مربع: ${area} واحد مربع<br>فرمول: ضلع² = ${side}²`;
+                    }
+                    break;
+                default:
+                    result = '❌ لطفاً شکل را انتخاب کنید';
+            }
+            
+            if (result === '') result = '❌ لطفاً مقادیر معتبر وارد کنید';
+            
+            document.getElementById('area-result').innerHTML = result;
+            if (result.includes('✅')) {
+                document.getElementById('area-result').className = 'result-highlight p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center';
+            }
+        }
+
+        // Percentage Calculator
+        function showPercentInputs() {
+            const type = document.getElementById('percent-type').value;
+            const inputsDiv = document.getElementById('percent-inputs');
+            
+            switch(type) {
+                case 'of':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="percent-num" placeholder="درصد" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="number" id="percent-total" placeholder="از عدد" class="w-full px-3 py-2 border rounded-lg">
+                    `;
+                    break;
+                case 'is':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="part-num" placeholder="عدد" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="number" id="whole-num" placeholder="از کل" class="w-full px-3 py-2 border rounded-lg">
+                    `;
+                    break;
+                case 'increase':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="original-num" placeholder="عدد اصلی" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="number" id="increase-percent" placeholder="درصد افزایش" class="w-full px-3 py-2 border rounded-lg">
+                    `;
+                    break;
+                case 'decrease':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="original-num2" placeholder="عدد اصلی" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="number" id="decrease-percent" placeholder="درصد کاهش" class="w-full px-3 py-2 border rounded-lg">
+                    `;
+                    break;
+                default:
+                    inputsDiv.innerHTML = '';
+            }
+        }
+
+        function calculatePercent() {
+            const type = document.getElementById('percent-type').value;
+            let result = '';
+            
+            switch(type) {
+                case 'of':
+                    const percent = parseFloat(document.getElementById('percent-num').value);
+                    const total = parseFloat(document.getElementById('percent-total').value);
+                    if (!isNaN(percent) && !isNaN(total)) {
+                        const answer = (percent / 100) * total;
+                        result = `✅ ${percent}% از ${total} = ${answer}<br>محاسبه: (${percent}/100) × ${total}`;
+                    }
+                    break;
+                case 'is':
+                    const part = parseFloat(document.getElementById('part-num').value);
+                    const whole = parseFloat(document.getElementById('whole-num').value);
+                    if (!isNaN(part) && !isNaN(whole) && whole !== 0) {
+                        const percentage = (part / whole) * 100;
+                        result = `✅ ${part} برابر ${percentage.toFixed(2)}% از ${whole}<br>محاسبه: (${part}/${whole}) × 100`;
+                    }
+                    break;
+                case 'increase':
+                    const original = parseFloat(document.getElementById('original-num').value);
+                    const increase = parseFloat(document.getElementById('increase-percent').value);
+                    if (!isNaN(original) && !isNaN(increase)) {
+                        const newValue = original * (1 + increase / 100);
+                        result = `✅ ${original} + ${increase}% = ${newValue}<br>محاسبه: ${original} × (1 + ${increase}/100)`;
+                    }
+                    break;
+                case 'decrease':
+                    const original2 = parseFloat(document.getElementById('original-num2').value);
+                    const decrease = parseFloat(document.getElementById('decrease-percent').value);
+                    if (!isNaN(original2) && !isNaN(decrease)) {
+                        const newValue = original2 * (1 - decrease / 100);
+                        result = `✅ ${original2} - ${decrease}% = ${newValue}<br>محاسبه: ${original2} × (1 - ${decrease}/100)`;
+                    }
+                    break;
+                default:
+                    result = '❌ لطفاً نوع محاسبه را انتخاب کنید';
+            }
+            
+            if (result === '') result = '❌ لطفاً مقادیر معتبر وارد کنید';
+            
+            document.getElementById('percent-result').innerHTML = result;
+            if (result.includes('✅')) {
+                document.getElementById('percent-result').className = 'result-highlight p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center';
+            }
+        }
+
+        // Distance Calculator
+        function calculateDistance() {
+            const x1 = parseFloat(document.getElementById('x1').value);
+            const y1 = parseFloat(document.getElementById('y1').value);
+            const x2 = parseFloat(document.getElementById('x2').value);
+            const y2 = parseFloat(document.getElementById('y2').value);
+            
+            if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2)) {
+                document.getElementById('distance-result').innerHTML = '❌ لطفاً همه مختصات را وارد کنید';
+                return;
+            }
+            
+            const distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            const result = `✅ فاصله: ${distance.toFixed(3)} واحد<br>محاسبه: √[(${x2}-${x1})² + (${y2}-${y1})²]<br>= √[${Math.pow(x2-x1, 2)} + ${Math.pow(y2-y1, 2)}]`;
+            
+            document.getElementById('distance-result').innerHTML = result;
+            document.getElementById('distance-result').className = 'result-highlight p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center';
+        }
+
+        // Slope Calculator
+        function calculateSlope() {
+            const x1 = parseFloat(document.getElementById('slope-x1').value);
+            const y1 = parseFloat(document.getElementById('slope-y1').value);
+            const x2 = parseFloat(document.getElementById('slope-x2').value);
+            const y2 = parseFloat(document.getElementById('slope-y2').value);
+            
+            if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2)) {
+                document.getElementById('slope-result').innerHTML = '❌ لطفاً همه مختصات را وارد کنید';
+                return;
+            }
+            
+            if (x2 === x1) {
+                document.getElementById('slope-result').innerHTML = '❌ خط عمودی است (شیب نامحدود)';
+                return;
+            }
+            
+            const slope = (y2 - y1) / (x2 - x1);
+            const result = `✅ شیب: ${slope.toFixed(3)}<br>محاسبه: (${y2}-${y1})/(${x2}-${x1}) = ${y2-y1}/${x2-x1}`;
+            
+            document.getElementById('slope-result').innerHTML = result;
+            document.getElementById('slope-result').className = 'result-highlight p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center';
+        }
+
+        // Unit Converter
+        function showUnitOptions() {
+            const type = document.getElementById('unit-type').value;
+            const inputsDiv = document.getElementById('unit-inputs');
+            
+            switch(type) {
+                case 'length':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="unit-value" placeholder="مقدار" class="w-full px-3 py-2 border rounded-lg">
+                        <select id="from-unit" class="w-full px-3 py-2 border rounded-lg">
+                            <option value="m">متر</option>
+                            <option value="cm">سانتی‌متر</option>
+                            <option value="km">کیلومتر</option>
+                            <option value="mm">میلی‌متر</option>
+                        </select>
+                        <select id="to-unit" class="w-full px-3 py-2 border rounded-lg">
+                            <option value="m">متر</option>
+                            <option value="cm">سانتی‌متر</option>
+                            <option value="km">کیلومتر</option>
+                            <option value="mm">میلی‌متر</option>
+                        </select>
+                    `;
+                    break;
+                case 'weight':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="unit-value" placeholder="مقدار" class="w-full px-3 py-2 border rounded-lg">
+                        <select id="from-unit" class="w-full px-3 py-2 border rounded-lg">
+                            <option value="kg">کیلوگرم</option>
+                            <option value="g">گرم</option>
+                            <option value="t">تن</option>
+                            <option value="mg">میلی‌گرم</option>
+                        </select>
+                        <select id="to-unit" class="w-full px-3 py-2 border rounded-lg">
+                            <option value="kg">کیلوگرم</option>
+                            <option value="g">گرم</option>
+                            <option value="t">تن</option>
+                            <option value="mg">میلی‌گرم</option>
+                        </select>
+                    `;
+                    break;
+                case 'temperature':
+                    inputsDiv.innerHTML = `
+                        <input type="number" id="unit-value" placeholder="مقدار" class="w-full px-3 py-2 border rounded-lg">
+                        <select id="from-unit" class="w-full px-3 py-2 border rounded-lg">
+                            <option value="c">سلسیوس</option>
+                            <option value="f">فارنهایت</option>
+                            <option value="k">کلوین</option>
+                        </select>
+                        <select id="to-unit" class="w-full px-3 py-2 border rounded-lg">
+                            <option value="c">سلسیوس</option>
+                            <option value="f">فارنهایت</option>
+                            <option value="k">کلوین</option>
+                        </select>
+                    `;
+                    break;
+                default:
+                    inputsDiv.innerHTML = '';
+            }
+        }
+
+        function convertUnit() {
+            const type = document.getElementById('unit-type').value;
+            const value = parseFloat(document.getElementById('unit-value').value);
+            const fromUnit = document.getElementById('from-unit').value;
+            const toUnit = document.getElementById('to-unit').value;
+            
+            if (isNaN(value)) {
+                document.getElementById('unit-result').innerHTML = '❌ لطفاً مقدار معتبر وارد کنید';
+                return;
+            }
+            
+            let result = '';
+            
+            if (type === 'length') {
+                const conversions = {
+                    'm': 1,
+                    'cm': 0.01,
+                    'km': 1000,
+                    'mm': 0.001
+                };
+                const converted = value * conversions[fromUnit] / conversions[toUnit];
+                result = `✅ ${value} ${getUnitName(fromUnit)} = ${converted} ${getUnitName(toUnit)}`;
+            } else if (type === 'weight') {
+                const conversions = {
+                    'kg': 1,
+                    'g': 0.001,
+                    't': 1000,
+                    'mg': 0.000001
+                };
+                const converted = value * conversions[fromUnit] / conversions[toUnit];
+                result = `✅ ${value} ${getUnitName(fromUnit)} = ${converted} ${getUnitName(toUnit)}`;
+            } else if (type === 'temperature') {
+                let converted;
+                if (fromUnit === 'c' && toUnit === 'f') {
+                    converted = (value * 9/5) + 32;
+                } else if (fromUnit === 'f' && toUnit === 'c') {
+                    converted = (value - 32) * 5/9;
+                } else if (fromUnit === 'c' && toUnit === 'k') {
+                    converted = value + 273.15;
+                } else if (fromUnit === 'k' && toUnit === 'c') {
+                    converted = value - 273.15;
+                } else if (fromUnit === 'f' && toUnit === 'k') {
+                    converted = (value - 32) * 5/9 + 273.15;
+                } else if (fromUnit === 'k' && toUnit === 'f') {
+                    converted = (value - 273.15) * 9/5 + 32;
+                } else {
+                    converted = value;
+                }
+                result = `✅ ${value}° ${getUnitName(fromUnit)} = ${converted.toFixed(2)}° ${getUnitName(toUnit)}`;
+            }
+            
+            document.getElementById('unit-result').innerHTML = result;
+            document.getElementById('unit-result').className = 'result-highlight p-4 rounded-lg text-center min-h-[3rem] flex items-center justify-center';
+        }
+
+        function getUnitName(unit) {
+            const names = {
+                'm': 'متر', 'cm': 'سانتی‌متر', 'km': 'کیلومتر', 'mm': 'میلی‌متر',
+                'kg': 'کیلوگرم', 'g': 'گرم', 't': 'تن', 'mg': 'میلی‌گرم',
+                'c': 'سلسیوس', 'f': 'فارنهایت', 'k': 'کلوین'
+            };
+            return names[unit] || unit;
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96c17d5ff0abd223',t:'MTc1NDY4MjA3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
